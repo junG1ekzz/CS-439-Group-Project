@@ -1,0 +1,12 @@
+name: CS-439-GP
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pandas
+  - numpy
+  - matplotlib
+  - openpyxl
+  - pip
+  - pip:
+      - PyQt6
