@@ -1,0 +1,18 @@
+# raw downloads stay local 
+data/raw/*/*
+!data/raw/*/.gitkeep
+
+# python / tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
