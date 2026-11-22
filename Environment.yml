@@ -5,8 +5,6 @@ dependencies:
   - python=3.12
   - pandas
   - numpy
-  - matplotlib
+  - matplotlib-base
   - openpyxl
-  - pip
-  - pip:
-      - PyQt6
+  - pyqt>=6
