@@ -11,6 +11,10 @@ An interactive PyQt6 + Matplotlib desktop dashboard comparing Steam game release
 
 ## Setup & Usage
 
+To rebuild the processed tables from raw data, first follow the
+[raw data setup instructions](data/raw/README.md). The processed tables are
+already included, so this is not required just to launch the dashboard.
+
 ```bash
 # Install dependencies (or activate conda env cs439)
 pip install -r requirements.txt
