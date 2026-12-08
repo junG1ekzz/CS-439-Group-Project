@@ -103,35 +103,6 @@ class TimelineView(View):
             label=lay_label,
         )
 
-        # Annotate top 3 peak layoff months with top studio in that month
-        if valid_lay.any() and not self.events.empty:
-            ev_pool = self.events if state.segment is None else self.events[self.events['segment'] == state.segment]
-            top_indices = layoffs[valid_lay].nlargest(3).index
-            for row_idx in top_indices:
-                m_ts = months.loc[row_idx]
-                val = float(layoffs.loc[row_idx])
-                if val <= 0:
-                    continue
-                m_ev = ev_pool[ev_pool['month'] == m_ts].dropna(subset=['jobs_cut']).nlargest(1, 'jobs_cut')
-                if not m_ev.empty:
-                    top_studio = m_ev.iloc[0]['studio']
-                    label_txt = f"{m_ts.strftime('%b %y')}: {int(val):,}\n({top_studio})"
-                else:
-                    label_txt = f"{m_ts.strftime('%b %y')}: {int(val):,}"
-                y_pos = -val * self.mirror_ratio
-                ax.annotate(
-                    label_txt,
-                    xy=(m_ts, y_pos),
-                    xytext=(0, -10),
-                    textcoords='offset points',
-                    ha='center', va='top',
-                    fontsize=7.2,
-                    color='#7f1d1d',
-                    bbox=dict(boxstyle='round,pad=0.2', fc='#fff1f2', ec='#fecaca', alpha=0.92),
-                    arrowprops=dict(arrowstyle='-', color='#dc2626', lw=0.7),
-                    zorder=6,
-                )
-
         # Center baseline & clean round tick marks on both halves
         ax.axhline(0, color='#334155', lw=1.1, zorder=4)
         y_bot = -max_lay * self.mirror_ratio * 1.38

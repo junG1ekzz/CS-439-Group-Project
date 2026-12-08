@@ -1,7 +1,7 @@
 """Main PyQt6 Dashboard Application (4-Panel Layout).
 
 Layout:
-- Top bar: Year-range selector buttons (2020–2022, 2022–2024, 2025–2026, 2020–2026)
+- Top bar: Year-range selector buttons (2020–2021, 2022–2023, 2024–2026, 2020–2026)
 - Panel A (Top, full width): Master timeline (Steam releases area + scaled-up game layoffs bars + SpanSelector)
 - Bottom row (3 balanced columns):
   - Panel B: Calendar heatmap with metric selector

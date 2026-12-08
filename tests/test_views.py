@@ -12,7 +12,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from src.story import get_act
 from src.state import AppState
+from src.style import ACT_BANDS
 from src.views.compare import CompareScatterView
 from src.views.heatmap import HeatmapView
 from src.views.segments import SegmentsView
@@ -63,6 +65,19 @@ def sample_tables():
     return {'monthly': monthly, 'events': events, 'annual': annual, 'salary': salary}
 
 
+def test_preset_ranges_match_contiguous_timeline_bands():
+    preset_names = ['2020-2021', '2022-2023', '2024-2026']
+    preset_ranges = []
+    for name in preset_names:
+        act = get_act(name)
+        exclusive_end = act.end + pd.offsets.MonthBegin(1)
+        preset_ranges.append((act.start.strftime('%Y-%m-%d'), exclusive_end.strftime('%Y-%m-%d')))
+    band_ranges = [(start, end) for start, end, _color in ACT_BANDS.values()]
+
+    assert preset_ranges == band_ranges
+    assert all(previous[1] == current[0] for previous, current in zip(band_ranges, band_ranges[1:]))
+
+
 def test_timeline_view_and_segment_filter(sample_tables):
     fig, ax = plt.subplots()
     view = TimelineView(ax, {'monthly': sample_tables['monthly'], 'events': sample_tables['events']})
@@ -73,6 +88,7 @@ def test_timeline_view_and_segment_filter(sample_tables):
     view.update(state)
     assert view.span_patch is not None
     assert 'Console' in ax.get_title(loc='left')
+    assert not ax.texts
     plt.close(fig)
 
 
@@ -184,8 +200,10 @@ def test_dashboard_window_smoke(sample_tables):
     app = QApplication.instance() or QApplication([])
     win = DashboardWindow(sample_tables)
 
-    win._apply_act('2022-2024')
-    assert win.state.act == '2022-2024'
+    win._apply_act('2022-2023')
+    assert win.state.act == '2022-2023'
+    assert win.state.start == pd.Timestamp('2022-01-01')
+    assert win.state.end == pd.Timestamp('2023-12-01')
     win._on_month_selected(pd.Timestamp('2024-01-01'))
     assert 'Jan 2024' in win.cell_readout.text()
     win._on_segment_selected('Console')

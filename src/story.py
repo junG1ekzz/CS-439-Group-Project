@@ -15,22 +15,22 @@ class StoryAct:
 
 
 STORY_ACTS: dict[str, StoryAct] = {
-    '2020-2022': StoryAct(
-        name='2020-2022',
-        label='2020–2022',
+    '2020-2021': StoryAct(
+        name='2020-2021',
+        label='2020–2021',
         start=pd.Timestamp('2020-01-01'),
-        end=pd.Timestamp('2022-06-01'),
+        end=pd.Timestamp('2021-12-01'),
     ),
-    '2022-2024': StoryAct(
-        name='2022-2024',
-        label='2022–2024',
-        start=pd.Timestamp('2022-05-01'),
-        end=pd.Timestamp('2024-12-01'),
+    '2022-2023': StoryAct(
+        name='2022-2023',
+        label='2022–2023',
+        start=pd.Timestamp('2022-01-01'),
+        end=pd.Timestamp('2023-12-01'),
     ),
-    '2025-2026': StoryAct(
-        name='2025-2026',
-        label='2025–2026',
-        start=pd.Timestamp('2025-01-01'),
+    '2024-2026': StoryAct(
+        name='2024-2026',
+        label='2024–2026',
+        start=pd.Timestamp('2024-01-01'),
         end=pd.Timestamp('2026-10-01'),
     ),
     '2020-2026': StoryAct(
@@ -41,7 +41,7 @@ STORY_ACTS: dict[str, StoryAct] = {
     ),
 }
 
-ACT_ORDER = ['2020-2022', '2022-2024', '2025-2026', '2020-2026']
+ACT_ORDER = ['2020-2021', '2022-2023', '2024-2026', '2020-2026']
 
 
 def get_act(name: str) -> StoryAct:
